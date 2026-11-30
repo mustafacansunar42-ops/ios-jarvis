@@ -70,8 +70,6 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#03050a}
  <path d="M40 100V40H100"/><path d="M1880 100V40H1820"/><path d="M40 990V1060H100"/><path d="M1880 990V1060H1820"/>
 </g>
 </svg>
-<div class="panel" style="left:60px;top:100px"><canvas id="p0" width="400" height="400"></canvas></div>
-<div class="panel" style="left:60px;top:590px"><canvas id="p1" width="400" height="400"></canvas></div>
 <div class="panel" style="left:1460px;top:100px;height:430px"><canvas id="p2" width="400" height="430" style="height:430px"></canvas></div>
 <div id="team"><h2>EKİBİMİZ <span id="tc">05</span></h2><div id="rows"></div></div>
 </div>
@@ -134,7 +132,7 @@ function slice(z,mode,seed,heat,t){
   const k=(j*N+i)*4;d[k]=R*255;d[k+1]=G*255;d[k+2]=B*255;d[k+3]=255}
  octx.putImageData(img,0,0);return off;
 }
-const P=[{id:'p0',mode:0,seed:0,ph:0,name:'AXIAL · T1'},{id:'p1',mode:1,seed:3,ph:Math.PI,name:'AXIAL · T2'},{id:'p2',mode:2,seed:7,ph:Math.PI/2,name:'FLAIR · fMRI',heat:1}];
+const P=[{id:'p2',mode:2,seed:7,ph:Math.PI/2,name:'FLAIR · fMRI',heat:1}];
 P.forEach(p=>{p.c=document.getElementById(p.id);p.x=p.c.getContext('2d')});
 function drawPanel(p,t){
  const c=p.x,W=p.c.width,H=p.c.height,z=.5+.28*Math.sin(2*Math.PI*t/T+p.ph);
