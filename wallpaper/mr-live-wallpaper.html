@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MR Live Wallpaper</title>
+<style>
+:root{--c:#5cc8ff;--c2:#8a5cff;--txt:#cfeaff}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#03050a}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;
+ font-family:"DejaVu Sans","Segoe UI",Arial,sans-serif;color:var(--txt)}
+#bg{position:absolute;inset:0}
+.panel{position:absolute;width:400px;height:400px;border:1px solid rgba(92,200,255,.28);
+ background:rgba(2,6,14,.6);box-shadow:0 0 40px rgba(40,120,255,.12),inset 0 0 30px rgba(40,120,255,.08)}
+.panel canvas{display:block;width:400px;height:400px}
+#team{position:absolute;left:1460px;top:560px;width:400px;height:430px;border:1px solid rgba(92,200,255,.28);
+ background:rgba(2,6,14,.6);box-shadow:0 0 40px rgba(40,120,255,.12),inset 0 0 30px rgba(40,120,255,.08);box-sizing:border-box;padding:18px 20px}
+#team h2{margin:0 0 14px;font:600 15px "DejaVu Sans Mono",Consolas,monospace;letter-spacing:5px;color:#7fd2ff;display:flex;justify-content:space-between}
+#team h2 span{color:rgba(127,210,255,.5)}
+.row{position:relative;display:flex;align-items:center;height:66px;margin-bottom:6px;padding:0 12px;border-radius:6px;
+ border:1px solid rgba(92,200,255,.12);background:rgba(20,40,80,.18);box-sizing:border-box}
+.av{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 15px "DejaVu Sans",Arial,sans-serif;
+ color:#dff4ff;border:2px solid rgba(92,200,255,.5);background:radial-gradient(circle at 35% 30%,#1f5c9c,#0a1a33)}
+.meta{margin-left:14px;flex:1;min-width:0}
+.nm{font:700 21px "DejaVu Sans",Arial,sans-serif;letter-spacing:1.5px;white-space:nowrap}
+.bar{margin-top:7px;height:3px;background:rgba(92,200,255,.15);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c),var(--c2))}
+.st{font:12px "DejaVu Sans Mono",Consolas,monospace;letter-spacing:2px;margin-left:10px;color:rgba(127,210,255,.55)}
+.st b{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3dffa8;margin-right:6px;vertical-align:1px;box-shadow:0 0 8px #3dffa8}
+.label{position:absolute;font:13px "DejaVu Sans Mono",Consolas,monospace;letter-spacing:3px;color:rgba(92,200,255,.6)}
+</style></head>
+<body>
+<div id="stage">
+<svg id="bg" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <radialGradient id="bgg" cx="50%" cy="50%" r="65%"><stop offset="0" stop-color="#0f1a2e"/><stop offset=".55" stop-color="#070b16"/><stop offset="1" stop-color="#020306"/></radialGradient>
+ <linearGradient id="txt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ef0ff"/><stop offset=".5" stop-color="#3aa8ff"/><stop offset="1" stop-color="#8a5cff"/></linearGradient>
+ <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="60"/></filter>
+ <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#3aa8ff" stroke-opacity=".07"/></pattern>
+ <radialGradient id="gm" cx="50%" cy="50%" r="55%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+ <mask id="m"><rect width="1920" height="1080" fill="url(#gm)"/></mask>
+</defs>
+<rect width="1920" height="1080" fill="url(#bgg)"/>
+<rect width="1920" height="1080" fill="url(#grid)" mask="url(#m)"/>
+<ellipse cx="760" cy="520" rx="360" ry="240" fill="#1d6bff" opacity=".22" filter="url(#soft)"/>
+<ellipse cx="1180" cy="580" rx="340" ry="230" fill="#7a3cff" opacity=".2" filter="url(#soft)"/>
+<g transform="translate(960 540)" fill="none" stroke="#5cc8ff">
+ <circle r="430" stroke-opacity=".10"/>
+ <g id="r1"><circle r="400" stroke-opacity=".35" stroke-width="2" stroke-dasharray="2 10"/></g>
+ <circle r="370" stroke-opacity=".18"/>
+ <g id="r2"><circle r="455" stroke-opacity=".55" stroke-width="3" stroke-dasharray="180 60 20 60 320 90"/></g>
+ <g id="r3"><circle r="345" stroke="#8a5cff" stroke-opacity=".5" stroke-width="2" stroke-dasharray="90 40 240 120"/></g>
+ <g stroke-opacity=".5" stroke-width="2"><line y1="-500" y2="-470"/><line y1="470" y2="500"/><line x1="-500" x2="-470"/><line x1="470" x2="500"/></g>
+</g>
+<g text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="800">
+ <text id="mr" x="960" y="650" font-size="330" letter-spacing="10" fill="url(#txt)" filter="url(#glow)">MR</text>
+ <text x="960" y="650" font-size="330" letter-spacing="10" fill="url(#fade)">MR</text>
+</g>
+<line x1="740" y1="712" x2="1180" y2="712" stroke="#5cc8ff" stroke-opacity=".6" stroke-width="2"/>
+<line id="sweep" x1="740" y1="712" x2="800" y2="712" stroke="#bff0ff" stroke-width="3"/>
+<text x="960" y="752" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="18" letter-spacing="7" fill="#9fd8ff" fill-opacity=".8">MANYETİK REZONANS GÖRÜNTÜLEME</text>
+<text id="stat" x="960" y="786" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" letter-spacing="5" fill="#5cc8ff" fill-opacity=".55">SCANNING</text>
+<g font-family="DejaVu Sans Mono, monospace" font-size="15" fill="#5cc8ff" fill-opacity=".45" letter-spacing="3">
+ <text x="60" y="70">// MR.CORE v2.6</text>
+ <text x="1860" y="70" text-anchor="end">1.5T · 1920 × 1080</text>
+ <text x="60" y="1048">LAT 41.0082 · LON 28.9784</text>
+ <text id="clock" x="1860" y="1048" text-anchor="end">00:00:00</text>
+</g>
+<g stroke="#5cc8ff" stroke-opacity=".4" stroke-width="2" fill="none">
+ <path d="M40 100V40H100"/><path d="M1880 100V40H1820"/><path d="M40 990V1060H100"/><path d="M1880 990V1060H1820"/>
+</g>
+</svg>
+<div class="panel" style="left:60px;top:100px"><canvas id="p0" width="400" height="400"></canvas></div>
+<div class="panel" style="left:60px;top:590px"><canvas id="p1" width="400" height="400"></canvas></div>
+<div class="panel" style="left:1460px;top:100px;height:430px"><canvas id="p2" width="400" height="430" style="height:430px"></canvas></div>
+<div id="team"><h2>EKİBİMİZ <span id="tc">05</span></h2><div id="rows"></div></div>
+</div>
+<script>
+const T=20, NAMES=["Hatice","Gülin","Şevket","Mustafa Can","Tahsin"];
+const RENDER=/render/.test(location.search);
+const stage=document.getElementById('stage');
+function fit(){const s=Math.max(innerWidth/1920,innerHeight/1080);stage.style.transform=`scale(${s}) translate(-50%,-50%)`}
+fit();addEventListener('resize',fit);
+
+// ---- noise ----
+function h3(x,y,z){let n=x*374761393+y*668265263+z*1274126177|0;n=(n^(n>>>13))*1274126177|0;return((n^(n>>>16))>>>0)/4294967295}
+function sm(t){return t*t*(3-2*t)}
+function vn(x,y,z){const X=Math.floor(x),Y=Math.floor(y),Z=Math.floor(z),fx=sm(x-X),fy=sm(y-Y),fz=sm(z-Z);
+ const l=(a,b,t)=>a+(b-a)*t;
+ return l(l(l(h3(X,Y,Z),h3(X+1,Y,Z),fx),l(h3(X,Y+1,Z),h3(X+1,Y+1,Z),fx),fy),
+          l(l(h3(X,Y,Z+1),h3(X+1,Y,Z+1),fx),l(h3(X,Y+1,Z+1),h3(X+1,Y+1,Z+1),fx),fy),fz)}
+function fbm(x,y,z){return vn(x,y,z)*.55+vn(x*2.1,y*2.1,z*2.1)*.3+vn(x*4.3,y*4.3,z*4.3)*.15}
+
+// ---- procedural brain slice; mode 0=T1, 1=T2, 2=FLAIR ----
+function tissue(u,v,z,mode,seed){
+ const s=Math.sqrt(Math.max(0,1-((z-.42)/.72)**2)), ax=.74*s, ay=.9*s;
+ if(s<.05) return .03;
+ const x=u/ax,y=v/ay,r=Math.hypot(x,y);
+ const CSF=[.1,.95,.12][mode], GM=[.45,.62,.6][mode], WM=[.78,.36,.42][mode];
+ if(r>1) return .025;
+ if(r>.955) return .62;
+ if(r>.91) return Math.abs(r-.932)<.008?.4:.06;
+ const th=Math.atan2(y,x), c=Math.cos(th), sn=Math.sin(th);
+ const edge=.885-.06*fbm(c*2.2+5,sn*2.2+5,z*3+seed);
+ if(r>edge) return CSF;
+ // interhemispheric fissure
+ if(Math.abs(x+.02*(vn(y*4,z*3,1)-.5))<.014 && Math.abs(y)>.32) return CSF;
+ // ventricles
+ const vz=Math.max(0,1-((z-.5)/.2)**2);
+ if(vz>0){for(const sd of[-1,1]){const a=sd*.25,dx=x-sd*.12,dy=y+.04;
+  const rx=dx*Math.cos(a)+dy*Math.sin(a), ry=-dx*Math.sin(a)+dy*Math.cos(a);
+  if((rx/(.065*vz+.01))**2+(ry/(.34*vz+.01))**2<1) return CSF;}}
+ const depth=edge-r;
+ // gyri / sulci folding pattern
+ const ph=th*13+7*fbm(x*2.2+seed,y*2.2,z*2)+depth*30*(fbm(x*4+9,y*4,z*3+seed)-.5);
+ const w=Math.abs(Math.sin(ph));
+ const sd=.2+.08*vn(c*4,sn*4,z*4+seed);
+ if(w<.13 && depth<sd) return CSF;
+ if(depth<.065 || (w<.42 && depth<sd+.065)) return GM;
+ return WM;
+}
+const off=document.createElement('canvas'),N=210;off.width=off.height=N;
+const octx=off.getContext('2d'),img=octx.createImageData(N,N);
+function slice(z,mode,seed,heat,t){
+ const d=img.data;
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){
+  const u=(i/N-.5)*2.1,v=(j/N-.5)*2.1;
+  let g=tissue(u,v,z,mode,seed)+(h3(i,j,Math.floor(t*12))-.5)*.05;
+  g=Math.max(0,Math.min(1,g));
+  let R=g*.9,G=g*.97,B=g*1.05;
+  if(heat){const p=.5+.5*Math.sin(2*Math.PI*t/T*2);
+   const a=Math.max(0,1-Math.hypot(u-.32,v+.28)/.22)*p+Math.max(0,1-Math.hypot(u+.28,v-.22)/.18)*(1-p);
+   if(a>0&&g>.3){R+=a*1.1;G+=a*.45;B-=a*.3}}
+  const k=(j*N+i)*4;d[k]=R*255;d[k+1]=G*255;d[k+2]=B*255;d[k+3]=255}
+ octx.putImageData(img,0,0);return off;
+}
+const P=[{id:'p0',mode:0,seed:0,ph:0,name:'AXIAL · T1'},{id:'p1',mode:1,seed:3,ph:Math.PI,name:'AXIAL · T2'},{id:'p2',mode:2,seed:7,ph:Math.PI/2,name:'FLAIR · fMRI',heat:1}];
+P.forEach(p=>{p.c=document.getElementById(p.id);p.x=p.c.getContext('2d')});
+function drawPanel(p,t){
+ const c=p.x,W=p.c.width,H=p.c.height,z=.5+.28*Math.sin(2*Math.PI*t/T+p.ph);
+ c.fillStyle='#02060e';c.fillRect(0,0,W,H);
+ c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
+ const S=340,ox=(W-S)/2,oy=(H-S)/2+6;
+ c.drawImage(slice(z,p.mode,p.seed,p.heat,t),ox,oy,S,S);
+ // scanline
+ const sy=oy+((t/(T/8))%1)*S;
+ const gr=c.createLinearGradient(0,sy-40,0,sy);gr.addColorStop(0,'rgba(92,200,255,0)');gr.addColorStop(1,'rgba(92,200,255,.28)');
+ c.fillStyle=gr;c.fillRect(ox,sy-40,S,40);c.fillStyle='rgba(190,240,255,.9)';c.fillRect(ox,sy,S,1.5);
+ // crosshair & frame
+ c.strokeStyle='rgba(92,200,255,.25)';c.lineWidth=1;c.setLineDash([3,5]);
+ c.beginPath();c.moveTo(W/2,oy);c.lineTo(W/2,oy+S);c.moveTo(ox,oy+S/2);c.lineTo(ox+S,oy+S/2);c.stroke();c.setLineDash([]);
+ c.strokeStyle='rgba(92,200,255,.7)';c.lineWidth=2;const L=16;
+ [[ox,oy,1,1],[ox+S,oy,-1,1],[ox,oy+S,1,-1],[ox+S,oy+S,-1,-1]].forEach(([x,y,a,b])=>{c.beginPath();c.moveTo(x+a*L,y);c.lineTo(x,y);c.lineTo(x,y+b*L);c.stroke()});
+ c.font='12px "DejaVu Sans Mono",Consolas,monospace';c.fillStyle='rgba(127,210,255,.8)';
+ c.fillText(p.name,12,20);c.textAlign='right';
+ c.fillText('SLICE '+String(Math.round(z*120)).padStart(3,'0')+'/120',W-12,20);
+ c.fillStyle='rgba(127,210,255,.45)';c.fillText(p.mode==1?'TR 4000 TE 90':'TR 500 TE 15',W-12,H-8);c.textAlign='left';
+ c.fillText('R',ox-14,oy+S/2+4);c.fillText('L',ox+S+5,oy+S/2+4);
+}
+
+// ---- team ----
+const rows=document.getElementById('rows');
+const R=NAMES.map((n,i)=>{const el=document.createElement('div');el.className='row';
+ const ini=n.split(' ').map(w=>w[0]).join('').toLocaleUpperCase('tr');
+ el.innerHTML=`<div class="av">${ini}</div><div class="meta"><div class="nm"></div><div class="bar"><i></i></div></div><div class="st"><b></b>ONLINE</div>`;
+ rows.appendChild(el);return{el,n:n.toLocaleUpperCase('tr'),nm:el.querySelector('.nm'),bar:el.querySelector('.bar i'),st:el.querySelector('.st'),av:el.querySelector('.av')}});
+const GL='ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ01#';
+const slot=T/NAMES.length;
+function drawTeam(t,intro){
+ const act=Math.floor(t/slot)%NAMES.length, lt=(t%slot)/slot;
+ R.forEach((r,i)=>{
+  const on=i===act;
+  let reveal=on?Math.min(1,lt/.18):1;
+  if(intro!=null){const k=Math.min(1,Math.max(0,(intro-i*.35)/.6));r.el.style.opacity=k;r.el.style.transform=`translateX(${(1-k)*60}px)`;reveal=Math.min(reveal,Math.max(0,(intro-i*.35-.2)/.6))}
+  else{r.el.style.opacity=1;r.el.style.transform='none'}
+  const cut=Math.floor(reveal*r.n.length);let s=r.n.slice(0,cut);
+  for(let k=cut;k<r.n.length;k++)s+=r.n[k]===' '?' ':GL[Math.floor(h3(k,i,Math.floor(t*24))*GL.length)];
+  r.nm.textContent=s;
+  const e=on?Math.sin(Math.PI*lt):0;
+  r.nm.style.color=on?'#ffffff':'#bfe3ff';
+  r.nm.style.textShadow=on?`0 0 ${8+14*e}px rgba(92,200,255,${.5+.5*e})`:'none';
+  r.el.style.borderColor=on?`rgba(92,200,255,${.35+.4*e})`:'rgba(92,200,255,.12)';
+  r.el.style.background=on?`linear-gradient(90deg,rgba(40,110,220,${.25+.2*e}),rgba(120,70,255,${.12+.1*e}))`:'rgba(20,40,80,.18)';
+  r.el.style.boxShadow=on?`0 0 ${20*e}px rgba(60,150,255,.45)`:'none';
+  r.av.style.borderColor=on?'#9fe6ff':'rgba(92,200,255,.5)';
+  r.bar.style.width=(on?lt*100:25+20*h3(i,2,3))+'%';
+  r.st.innerHTML=on?'<b style="background:#5cc8ff;box-shadow:0 0 8px #5cc8ff"></b>TARAMA':'<b></b>ONLINE';
+ });
+ return act;
+}
+
+// ---- main ----
+const r1=document.getElementById('r1'),r2=document.getElementById('r2'),r3=document.getElementById('r3'),
+ mr=document.getElementById('mr'),sw=document.getElementById('sweep'),stat=document.getElementById('stat'),clock=document.getElementById('clock');
+function frame(t,intro){
+ const w=2*Math.PI*t/T;
+ r1.setAttribute('transform',`rotate(${t/T*360})`);
+ r2.setAttribute('transform',`rotate(${-20-t/T*360})`);
+ r3.setAttribute('transform',`rotate(${35+t/T*720})`);
+ mr.style.opacity=.85+.15*Math.sin(w*4);
+ const sp=(t/(T/4))%1;sw.setAttribute('x1',740+sp*380);sw.setAttribute('x2',740+sp*380+60);
+ P.forEach(p=>drawPanel(p,t));
+ const a=drawTeam(t,intro);
+ stat.textContent='TARAMA · '+R[a].n+' · '+String(Math.floor(((t%slot)/slot)*100)).padStart(2,'0')+'%';
+ if(!RENDER){const d=new Date();clock.textContent=d.toLocaleTimeString('tr-TR')}else clock.textContent='SİSTEM AKTİF';
+}
+window.renderAt=t=>frame(t,null);
+if(!RENDER){const t0=performance.now();(function loop(now){const s=(now-t0)/1000;frame(s%T,s<4?s:null);requestAnimationFrame(loop)})(t0)}
+else frame(0,null);
+</script>
+</body></html>
