@@ -20,8 +20,9 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#03050a}
 .av{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 15px "DejaVu Sans",Arial,sans-serif;
  color:#dff4ff;border:2px solid rgba(92,200,255,.5);background:radial-gradient(circle at 35% 30%,#1f5c9c,#0a1a33)}
 .meta{margin-left:14px;flex:1;min-width:0}
-.nm{font:700 21px "DejaVu Sans",Arial,sans-serif;letter-spacing:1.5px;white-space:nowrap}
-.bar{margin-top:7px;height:3px;background:rgba(92,200,255,.15);border-radius:2px;overflow:hidden}
+.nm{font:700 20px "DejaVu Sans",Arial,sans-serif;letter-spacing:1.5px;white-space:nowrap}
+.rl{margin-top:3px;font:12px "DejaVu Sans Mono",Consolas,monospace;letter-spacing:1.5px;color:rgba(160,215,255,.7);white-space:nowrap}
+.bar{margin-top:5px;height:3px;background:rgba(92,200,255,.15);border-radius:2px;overflow:hidden}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--c),var(--c2))}
 .st{font:12px "DejaVu Sans Mono",Consolas,monospace;letter-spacing:2px;margin-left:10px;color:rgba(127,210,255,.55)}
 .st b{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3dffa8;margin-right:6px;vertical-align:1px;box-shadow:0 0 8px #3dffa8}
@@ -74,7 +75,8 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#03050a}
 <div id="team"><h2>EKİBİMİZ <span id="tc">05</span></h2><div id="rows"></div></div>
 </div>
 <script>
-const T=20, NAMES=["Hatice","Gülin","Şevket","Mustafa Can","Tahsin"];
+const T=20, NAMES=["Hatice","Gülin","Şevket","Mustafa Can","Tahsin"],
+ ROLES=["Hasta Kayıt","MR Teknikeri","MR Sorumlusu","MR Teknikeri","MR Teknikeri"];
 const RENDER=/render/.test(location.search);
 const stage=document.getElementById('stage');
 function fit(){const s=Math.max(innerWidth/1920,innerHeight/1080);stage.style.transform=`scale(${s}) translate(-50%,-50%)`}
@@ -160,8 +162,8 @@ function drawPanel(p,t){
 const rows=document.getElementById('rows');
 const R=NAMES.map((n,i)=>{const el=document.createElement('div');el.className='row';
  const ini=n.split(' ').map(w=>w[0]).join('').toLocaleUpperCase('tr');
- el.innerHTML=`<div class="av">${ini}</div><div class="meta"><div class="nm"></div><div class="bar"><i></i></div></div><div class="st"><b></b>ONLINE</div>`;
- rows.appendChild(el);return{el,n:n.toLocaleUpperCase('tr'),nm:el.querySelector('.nm'),bar:el.querySelector('.bar i'),st:el.querySelector('.st'),av:el.querySelector('.av')}});
+ el.innerHTML=`<div class="av">${ini}</div><div class="meta"><div class="nm"></div><div class="rl">(${ROLES[i].toLocaleUpperCase('tr')})</div><div class="bar"><i></i></div></div><div class="st"><b></b>ONLINE</div>`;
+ rows.appendChild(el);return{el,n:n.toLocaleUpperCase('tr'),nm:el.querySelector('.nm'),bar:el.querySelector('.bar i'),st:el.querySelector('.st'),av:el.querySelector('.av'),rl:el.querySelector('.rl')}});
 const GL='ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ01#';
 const slot=T/NAMES.length;
 function drawTeam(t,intro){
@@ -176,6 +178,7 @@ function drawTeam(t,intro){
   r.nm.textContent=s;
   const e=on?Math.sin(Math.PI*lt):0;
   r.nm.style.color=on?'#ffffff':'#bfe3ff';
+  r.rl.style.color=on?'#9fe6ff':'rgba(160,215,255,.7)';
   r.nm.style.textShadow=on?`0 0 ${8+14*e}px rgba(92,200,255,${.5+.5*e})`:'none';
   r.el.style.borderColor=on?`rgba(92,200,255,${.35+.4*e})`:'rgba(92,200,255,.12)';
   r.el.style.background=on?`linear-gradient(90deg,rgba(40,110,220,${.25+.2*e}),rgba(120,70,255,${.12+.1*e}))`:'rgba(20,40,80,.18)';
